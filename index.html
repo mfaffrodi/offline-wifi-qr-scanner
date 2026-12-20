@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wi-Fi QR join</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c3d3a'/%3E%3Cpath d='M8 20c4.5-6 11.5-6 16 0' fill='none' stroke='%23e8c36a' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M11 23c2.8-3.4 7.2-3.4 10 0' fill='none' stroke='%23e8c36a' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='26' r='1.6' fill='%23e8c36a'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">Offline laptop tool</p>
+        <h1>Scan a Wi-Fi QR code and join the network</h1>
+        <p class="lede">
+          Everything runs on this computer. The camera, decoder, and connect script stay local, so this page works with no internet.
+        </p>
+      </header>
+
+      <section class="banner" id="offlineBanner">
+        Start this tool with <code>start.bat</code> so the browser can use the camera at
+        <code>http://127.0.0.1</code>. After that, you can unplug from the internet.
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Scanner</h2>
+            <p id="scanStatus">Camera is off.</p>
+          </div>
+
+          <div class="viewfinder" id="viewfinder">
+            <video id="camera" playsinline muted></video>
+            <canvas id="frame" hidden></canvas>
+            <div class="reticle" aria-hidden="true"></div>
+            <p class="viewfinder-empty" id="viewfinderEmpty">Point the laptop camera at a Wi-Fi QR code.</p>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="startBtn">Start camera</button>
+            <button type="button" class="secondary" id="stopBtn" disabled>Stop camera</button>
+            <label class="file-btn">
+              Upload QR image
+              <input type="file" id="fileInput" accept="image/*" />
+            </label>
+          </div>
+
+          <label class="paste">
+            Or paste the QR text
+            <textarea id="pasteInput" rows="3" placeholder="WIFI:T:WPA;S:NetworkName;P:password;;"></textarea>
+          </label>
+          <button type="button" class="secondary" id="pasteBtn">Read pasted text</button>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Network</h2>
+            <p id="resultStatus">Scan a code to see the network details.</p>
+          </div>
+
+          <dl class="details" id="details" hidden>
+            <div>
+              <dt>Name</dt>
+              <dd id="ssidValue"></dd>
+            </div>
+            <div>
+              <dt>Security</dt>
+              <dd id="securityValue"></dd>
+            </div>
+            <div>
+              <dt>Hidden</dt>
+              <dd id="hiddenValue"></dd>
+            </div>
+            <div>
+              <dt>Password</dt>
+              <dd class="password-row">
+                <span id="passwordValue"></span>
+                <button type="button" class="text-btn" id="togglePassword">Show</button>
+              </dd>
+            </div>
+          </dl>
+
+          <p class="warn" id="warnText" hidden></p>
+          <p class="error" id="errorText" hidden></p>
+
+          <div class="actions">
+            <button type="button" id="connectBtn" disabled>Download connect script</button>
+            <button type="button" class="secondary" id="copyBtn" disabled>Copy password</button>
+            <button type="button" class="secondary" id="againBtn" disabled>Scan again</button>
+          </div>
+
+          <ol class="steps">
+            <li>Scan the Wi-Fi QR code from a phone, router sticker, or printout.</li>
+            <li>Download the connect script. It is created on this laptop and is not uploaded anywhere.</li>
+            <li>Run the downloaded <code>.cmd</code> file. Windows will add the network and join it.</li>
+          </ol>
+        </article>
+      </section>
+    </main>
+
+    <script src="vendor/jsQR.js"></script>
+    <script src="wifi.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
